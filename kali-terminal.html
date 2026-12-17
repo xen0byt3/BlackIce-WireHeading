@@ -128,14 +128,40 @@ kbd{background:#12283f;border:1px solid var(--ln);border-radius:4px;padding:0 5p
  #dicons{position:static;width:auto;flex-direction:row;flex-wrap:wrap;height:auto}.w{position:relative!important;left:auto!important;top:auto!important;right:auto!important;width:100%!important;min-width:0}
  #win{height:70vh!important}#fm{height:340px!important}.w.max{width:100%!important}}
 @media(prefers-reduced-motion:reduce){.it.pop,.it.pop::after,.it.mod,.it.gone,.it.shred,.nt{animation:none}}
+/* login and boot */
+#login{position:fixed;inset:0;z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(900px 500px at 72% 8%,rgba(0,212,255,.22),transparent 60%),radial-gradient(700px 500px at 8% 92%,rgba(120,60,255,.26),transparent 60%),linear-gradient(135deg,#050b17,#130b2e 60%,#03060c);transition:opacity .6s}
+#login.on{display:flex}#login.out{opacity:0}
+#login::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;background:url("data:image/svg+xml,%3Csvg width='28' height='49' viewBox='0 0 28 49' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z' fill='%2300d4ff' fill-rule='evenodd'/%3E%3C/svg%3E")}
+.lgt{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px 18px;font-size:12px;color:#8aa3b8;background:rgba(10,14,20,.75)}
+.lgc{position:relative;width:min(390px,92vw);background:rgba(16,21,29,.93);border:1px solid #2a3b52;border-radius:16px;padding:26px 28px 22px;box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center;animation:rise .5s ease both}
+.lgc.shake{animation:shake .45s}
+.lg-ava{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#1c3b5e,#0b1a2c);border:2px solid #00d4ff;box-shadow:0 0 22px rgba(0,212,255,.5)}
+.lgc h2{font-size:20px;color:#9ff0ff;margin-bottom:2px}
+.lgs{color:#8aa3b8;font-size:13px;margin-bottom:14px}.lgs b{color:#6dff9f}
+.lgc input{display:block;width:100%;margin:8px 0;padding:11px 14px;background:#071220;border:1px solid #2a3b52;border-radius:10px;color:#e6edf3;outline:0}
+.lgc input:focus{border-color:#00d4ff;box-shadow:0 0 0 2px rgba(0,212,255,.25)}
+#lgb{width:100%;margin-top:6px;padding:11px;border:0;border-radius:10px;background:linear-gradient(90deg,#0a7aa0,#00d4ff);color:#031018;font-weight:700}
+#lgb:hover{filter:brightness(1.12)}
+.lgm{min-height:20px;margin-top:10px;color:#ff8fb0;font-size:13px}
+#lgr{display:inline-block;margin-top:6px;color:#8aa3b8;font-size:12px;text-decoration:underline;cursor:pointer}#lgr:hover{color:#9ff0ff}
+.lgb{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:12px}
+.lgb button{background:#1b2533;border:1px solid #2a3b52;border-radius:8px;padding:6px 16px;font-size:13px}.lgb button:hover{border-color:#00d4ff}
+#boot{position:fixed;inset:0;background:#000;z-index:2000;display:none;flex-direction:column;padding:26px}
+#boot.on{display:flex}
+#bootlog{flex:1;overflow:auto;margin:0;color:#c8d3e0;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap}
+#bootlog .ok{color:#5af78e}#bootlog .dim{color:#6b8299}
+#bpow{align-self:center;margin:14px 0;padding:10px 28px;border:2px solid #00d4ff;border-radius:30px;background:#06111d;color:#9ff0ff;font-weight:700;font-size:15px}
+#bpow:hover{background:#0b2236}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style>
 </head>
 <body>
 <header><b>BLACK ICE &middot; Kali Terminal Simulator</b><small>by xen0byt3 &middot; runs fully in your browser, no install needed</small><a href="index.html" target="_blank" rel="noopener">Open lab guide</a></header>
 <main>
 <section id="desk">
-<div id="dpanel"><button class="pb app" id="appb">&#9776; Applications</button><button class="pb tbw on" data-w="win">Terminal</button><button class="pb tbw on" data-w="fm">File Manager</button><span class="sp"></span><span class="st">kali</span><span class="st" id="clk"></span></div>
-<div id="appm"><button data-a="term">Terminal Emulator</button><button data-a="fm">File Manager</button><button data-a="ws">Wireshark</button><button data-a="rst">Reset lab</button></div>
+<div id="dpanel"><button class="pb app" id="appb">&#9776; Applications</button><button class="pb tbw on" data-w="win">Terminal</button><button class="pb tbw on" data-w="fm">File Manager</button><span class="sp"></span><button class="pb" id="lgo" title="End this session and return to the login screen">Log Out</button><span class="st">kali</span><span class="st" id="clk"></span></div>
+<div id="appm"><button data-a="term">Terminal Emulator</button><button data-a="fm">File Manager</button><button data-a="ws">Wireshark</button><button data-a="rst">Reset lab</button><button data-a="logout">Log Out</button><button data-a="reboot">Reboot</button><button data-a="off">Shut Down</button></div>
 <div id="dicons"><div id="dsys"></div><div id="ditems"></div></div>
 <div id="win" class="w">
 <div class="tbar"><span class="dots"><i class="c" title="Close"></i><i class="m" title="Minimize"></i><i class="z" title="Maximize"></i></span><span id="ttl">kali@kali: ~</span></div>
@@ -148,10 +174,10 @@ kbd{background:#12283f;border:1px solid var(--ln);border-radius:4px;padding:0 5p
 <div id="notes"></div>
 </section>
 <aside class="side">
-<div class="card"><h3>Commands practised <span id="cnt" style="float:right;color:#3be39a">0/34</span></h3><div class="bar"><i id="pbar"></i></div><div class="chips" id="chips"></div></div>
+<div class="card"><h3>Commands practised <span id="cnt" style="float:right;color:#3be39a">0/34</span></h3><div class="bar"><i id="pbar"></i></div><div class="chips" id="chips"></div><h3 style="margin-top:12px">Bonus commands <span id="bcnt" style="float:right;color:#3be39a">0/31</span></h3><div class="chips" id="bchips"></div></div>
 <div class="card"><h3>How to use</h3><ul>
 <li>Type like in real Kali. Press <kbd>Tab</kbd> to complete, <kbd>&uarr;</kbd> for history, <kbd>Ctrl+C</kbd> to stop.</li>
-<li><b>sudo password: kali</b></li>
+<li><b>Login: kali / kali.</b> The same password is used for <kbd>sudo</kbd>. Change it with <kbd>passwd</kbd>. Try <kbd>man grep</kbd> or <kbd>find --help</kbd>.</li>
 <li>Phase 7 needs two terminals: click <b>+</b> for a second tab.</li>
 <li>Pasting several lines works (for the report script).</li>
 <li>Watch the Kali Desktop and File Manager: folders and files pop in as you create them, and fade or burn when you <kbd>rm</kbd> or <kbd>shred</kbd>. Double-click items to open them.</li>
@@ -161,6 +187,13 @@ kbd{background:#12283f;border:1px solid var(--ln);border-radius:4px;padding:0 5p
 <div class="ctl"><button id="fz1">A-</button><button id="fz2">A+</button><label><input type="checkbox" id="fast"> Fast mode</label><label><input type="checkbox" id="anim" checked> Animations</label><button id="rst">Reset lab</button></div></div>
 </aside>
 </main>
+<div id="login" class="on"><div class="lgt"><span id="lgclk"></span><span>Kali Linux (simulated) &middot; kali</span></div>
+<div class="lgc"><div class="lg-ava"><svg width="46" height="46" viewBox="0 0 200 200" fill="none" stroke="#9ff0ff" stroke-width="7"><polygon points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55"/><polygon points="100,62 128,100 100,138 72,100" fill="rgba(0,212,255,.3)"/></svg></div>
+<h2>Black Ice &middot; Kali Login</h2><p class="lgs">Default login: <b>kali</b> / <b>kali</b></p>
+<input id="lgu" placeholder="Username" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Username"><input id="lgp" type="password" placeholder="Password" autocomplete="off" aria-label="Password">
+<button id="lgb">Log In</button><div id="lgm" class="lgm" role="alert"></div><a id="lgr">Forgot your password? Reset it to the default (kali)</a></div>
+<div class="lgb"><button id="lgrb">Reboot</button><button id="lgsd">Shut Down</button></div></div>
+<div id="boot"><pre id="bootlog"></pre><button id="bpow">Power on</button></div>
 <div id="tv"><div class="wsb"><div class="wsh"><b id="tvt">File</b><button id="tvx">Close</button></div><pre id="tvb"></pre></div></div>
 <div id="ws"><div class="wsb"><div class="wsh"><b id="wst">Wireshark (simulated viewer)</b><button id="wx">Close</button></div><input id="wf" placeholder="Apply a display filter ... (try: tcp.port == 80)" spellcheck="false"><div class="wst"><table><thead><tr><th>No.</th><th>Time</th><th>Source</th><th>Destination</th><th>Protocol</th><th>Length</th><th>Info</th></tr></thead><tbody id="wb"></tbody></table></div></div></div>
 <script>
@@ -198,9 +231,20 @@ function newFS(){const old=Date.now()-86400000*90;const d=(o,m)=>({t:'d',o:o||'r
  k.ch['.zshrc']=f('# ~/.zshrc: simulated\n',USER);k.ch['.bash_history']=f('',USER,0o600);
  const etc=d();root.ch.etc=etc;etc.ch['os-release']=f('PRETTY_NAME="Kali GNU/Linux Rolling"\nNAME="Kali GNU/Linux"\nVERSION="2025.3"\nID=kali\nID_LIKE=debian\n');etc.ch.hostname=f('kali\n');etc.ch['resolv.conf']=f('nameserver '+NET.dns+'\n');
  root.ch.tmp=d('root',0o777);const dev=d();root.ch.dev=dev;dev.ch.null=Object.assign(f('', 'root',0o666),{dev:1});root.ch.usr=d();root.ch.var=d();return root}
+let PW='kali';try{PW=localStorage.getItem('bikali-pw')||'kali'}catch(e){}
+let BOOT=Date.now(),SESSION=Date.now();
+const rndS=n=>{const cs='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789./';let s='';for(let i=0;i<n;i++)s+=cs[Math.floor(Math.random()*cs.length)];return s};
+const fakeHash=()=>'$y$j9T$'+rndS(22)+'$'+rndS(43);
+const PASSWD_T='root:x:0:0:root:/root:/usr/bin/zsh\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nbin:x:2:2:bin:/bin:/usr/sbin/nologin\nsys:x:3:3:sys:/dev:/usr/sbin/nologin\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\nsystemd-network:x:998:998:systemd Network Management:/:/usr/sbin/nologin\nkali:x:1000:1000:Kali,,,:/home/kali:/usr/bin/zsh\n';
+const GROUP_T='root:x:0:\ndaemon:x:1:\nadm:x:4:kali\nsudo:x:27:kali\nusers:x:100:kali\nkali:x:1000:\n';
+const shadowT=()=>'root:*:20000:0:99999:7:::\ndaemon:*:20000:0:99999:7:::\nbin:*:20000:0:99999:7:::\nsys:*:20000:0:99999:7:::\nwww-data:*:20000:0:99999:7:::\nkali:'+fakeHash()+':20000:0:99999:7:::\n';
+function updShadow(user){const n=getN('/etc/shadow');if(!n)return;const line=user+':'+fakeHash()+':'+Math.floor(Date.now()/86400000)+':0:99999:7:::',ls=n.c.split('\n').filter(Boolean);let f=false;const o=ls.map(l=>{if(l.startsWith(user+':')){f=true;return line}return l});if(!f)o.push(line);n.c=o.join('\n')+'\n';n.mt=Date.now()}
+function ensureSys(root){const old=Date.now()-86400000*90;
+ const mk=(p,c,o,m)=>{const parts=p.split('/').filter(Boolean);let cur=root;for(let i=0;i<parts.length-1;i++){if(!cur.ch[parts[i]])cur.ch[parts[i]]={t:'d',o:'root',m:0o755,ch:{},mt:old};cur=cur.ch[parts[i]]}const nm=parts[parts.length-1];if(!cur.ch[nm])cur.ch[nm]={t:'f',o:o||'root',m:m||0o644,c,mt:old}};
+ mk('/etc/passwd',PASSWD_T);mk('/etc/shadow',shadowT(),'root',0o640);mk('/etc/group',GROUP_T);mk('/etc/hosts','127.0.0.1\tlocalhost\n127.0.1.1\tkali\n::1\tlocalhost ip6-localhost ip6-loopback\n');mk('/etc/issue','Kali GNU/Linux Rolling \\n \\l\n\n');mk('/etc/shells','# /etc/shells: valid login shells\n/bin/sh\n/bin/bash\n/usr/bin/zsh\n')}
 let R=null;
 try{const s=localStorage.getItem('bikali-fs');if(s)R=JSON.parse(s)}catch(e){}
-if(!R||!R.ch)R=newFS();
+if(!R||!R.ch)R=newFS();ensureSys(R);
 function norm(p,cwd){if(!p.startsWith('/'))p=cwd+'/'+p;const o=[];for(const s of p.split('/')){if(!s||s==='.')continue;if(s==='..')o.pop();else o.push(s)}return '/'+o.join('/')}
 function getN(abs){let n=R;for(const s of abs.split('/').filter(Boolean)){if(!n||n.t!=='d')return null;n=n.ch[s]}return n||null}
 function split(abs){const i=abs.lastIndexOf('/');return[abs.slice(0,i)||'/',abs.slice(i+1)]}
@@ -318,14 +362,14 @@ function runPipe(pl,t,opt,cb){let stdin=null,i=0,last=0;
 function runCmd(argv,ctx){const name=argv[0],args=argv.slice(1);
  if(name==='sudo'){let a=args;while(a[0]&&a[0].startsWith('-')){if(a[0]==='-v'&&a.length===1)return R0('');a=a.slice(1)}if(!a.length)return ER('usage: sudo -h | -K | -k | -V\n');ctx.sudo=true;return runCmd(a,ctx)}
  if(name.includes('/'))return runPath(name,args,ctx);
- const f=CMDS[name];if(!f){let best=null,bd=3;if(name.length>=3)for(const k of Object.keys(CMDS)){const d=lev(name,k);if(d<bd){bd=d;best=k}}return ER('zsh: command not found: '+name+'\n'+(best?'\x1b[2m(simulator hint: did you mean `'+best+'`?)\x1b[0m\n':''),127)}
+ if(args.length===1&&args[0]==='--help'&&MAN[name])return R0(manHelp(name));const f=CMDS[name];if(!f){let best=null,bd=3;if(name.length>=3)for(const k of Object.keys(CMDS)){const d=lev(name,k);if(d<bd){bd=d;best=k}}return ER('zsh: command not found: '+name+'\n'+(best?'\x1b[2m(simulator hint: did you mean `'+best+'`?)\x1b[0m\n':''),127)}
  const r=f(args,ctx);if(r.code===0&&!r.proc)mark(name,args,ctx);return r}
 function lev(a,b){const d=[];for(let i=0;i<=a.length;i++)d[i]=[i];for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
 function mark(name,args,ctx){const a=args;const base=['pwd','ls','cd','mkdir','cat','head','tail','touch','cp','mv','rm','rmdir','chmod','grep','sed','shred','ping','traceroute','nslookup','dig','nmap','arp-scan','tcpdump','curl','wget','nc','whois'];
  if(base.includes(name))used.add(name);if(ctx.sudo)used.add('sudo');if(name==='ss'||name==='netstat')used.add('ss / netstat');
  if(name==='ip'&&/^(a|addr|address)$/.test(a[0]))used.add('ip a');if(name==='ip'&&/^(r|route)$/.test(a[0]))used.add('ip route');
  if(name==='hostname'&&a.includes('-I'))used.add('hostname -I');if(name==='nmap'&&a.includes('-sV'))used.add('nmap -sV');if(name==='nmap'&&a.includes('-A'))used.add('nmap -A');
- if(name==='base64'&&(a.includes('--decode')||a.includes('-d')))used.add('base64 --decode')}
+ if(name==='base64'&&(a.includes('--decode')||a.includes('-d')))used.add('base64 --decode');markBonus(name,a,ctx)}
 function runPath(p,args,ctx){const n=getN(norm(tilde(p),ctx.tab.cwd));if(!n)return ER('zsh: no such file or directory: '+p+'\n',127);if(n.t==='d'||!canX(n,ctx))return ER('zsh: permission denied: '+p+'\n',126);return runScript(n.c,ctx)}
 function runScript(text,ctx){const t=ctx.tab,sh=Object.assign({},t,{vars:Object.assign({},t.vars),proc:null});let code=0;
  for(const ln of text.split('\n'))runLine(ln,sh,{sync:true},c=>{code=c});return R0('',code)}
@@ -426,6 +470,7 @@ CMDS.grep=(a,c)=>{const f={},pos=[],pats=[];for(let i=0;i<a.length;i++){const x=
   if(/^-[a-zA-Z]+$/.test(x)){for(const ch of x.slice(1))f[ch]=1;continue}pos.push(x)}
  if(!pats.length){if(!pos.length)return ER('Usage: grep [OPTION]... PATTERNS [FILE]...\nTry \'grep --help\' for more information.\n',2);pats.push(pos.shift())}
  let re;try{const src=pats.map(p=>f.F?p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'):toJs(p,f.E)).join('|');re=new RegExp(f.w?'\\b(?:'+src+')\\b':src,f.i?'i':'')}catch(e){return ER('grep: Invalid regular expression\n',2)}
+ if(f.r||f.R){const ex=[];const walk=(pth,n)=>{if(n.t==='d'){for(const k of Object.keys(n.ch).sort())walk(pth+'/'+k,n.ch[k])}else ex.push(pth)};(pos.length?pos:['.']).forEach(x=>{const n=getN(norm(tilde(x),c.tab.cwd));if(n&&n.t==='d')walk(x.replace(/\/$/,''),n);else ex.push(x)});pos.length=0;pos.push(...ex)}
  const srcs=[];let err='';if(!pos.length){if(c.stdin==null)return ER('grep: reading from the keyboard is not supported here\n',2);srcs.push([null,c.stdin])}
  for(const x of pos){const r=readF(x,c,'grep');if(r.e)err+=r.e.replace(/^grep: /,'grep: ');else srcs.push([x,r.t])}
  let out='',any=false;const multi=pos.length>1&&!f.h;const g=new RegExp(re.source,re.flags+'g');
@@ -576,7 +621,209 @@ CMDS.tcpdump=(a,c)=>{let ifc=null,nn=false,cnt=0,w=null,r=null;const ft=[];for(l
    CAPS.push(cap);this.stop=cap.finish;t.out('tcpdump: listening on '+ifc+', link-type EN10MB (Ethernet), snapshot length 262144 bytes\n')},kill(){this.stop&&this.stop()}}}};
 CMDS.wireshark=(a,c)=>{const f=a.filter(x=>!x.startsWith('-'))[0];if(!f)return R0('Wireshark (simulated viewer). Usage: wireshark captures/web.pcap &\n');const r=readF(f,c,'wireshark');if(r.e)return ER('wireshark: The file "'+f+'" doesn\'t exist.\n');if(!r.n.pcap)return ER('wireshark: The file "'+f+'" isn\'t a capture file in a format Wireshark understands.\n');
  if(typeof openWire==='function')openWire(f,r.n.pcap);return R0('Wireshark (simulated viewer) opened '+f+'. Type tcp.port == 80 in the display filter bar.\n')};
-CMDS.help=()=>R0(['\x1b[1;36mBlack Ice Kali Terminal Simulator\x1b[0m: commands you can practise','','  Files:    pwd ls cd mkdir touch cat head tail cp mv rm rmdir chmod shred echo wc sort uniq','  Text:     grep sed base64 (with --decode)','  System:   sudo (password: kali) hostname whoami id date uname history clear apt','  Network:  ip a | ip route | hostname -I | ping | traceroute | ss | netstat','            nslookup dig whois arp-scan nmap curl wget nc tcpdump wireshark','  Scripts:  ./script.sh  or  bash script.sh   (needs chmod +x for ./)','','Shell features: pipes |  redirects > >> 2>/dev/null  heredoc << EOF  variables $VAR','                command substitution $(...)  && ||  globs *  Tab completion  history (Up/Down)','','Made a mistake? rm file deletes a file. rmdir folder deletes an EMPTY folder. rm -r folder deletes a folder and everything in it.','Tip: network tools show simulated sample results. Practice here, then repeat on real Kali.',''].join('\n'));
+/* ---------- accounts, power and extra learning commands ---------- */
+let SCHED=null;
+const dateISO=ms=>{const d=new Date(ms);return d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate())+' '+p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())+':'+p2(d.getUTCSeconds())+'.000000000 +0000'};
+function markBonus(name,a,ctx){
+ if(['find','man','tree','stat','file','du','df','free','ps','awk','cut','tr','diff','printf','chown','which','uptime','cal','seq','tee','ifconfig','whereis','groups','who','lsb_release'].includes(name))used.add(name);
+ if(name==='less'||name==='more')used.add('less');if(name==='env'||name==='printenv')used.add('env');
+ if(name==='grep'&&(a.includes('-r')||a.includes('-R')||a.includes('-ri')||a.includes('-rn')||a.includes('-rl')))used.add('grep -r');
+ if(ctx.sudo&&name==='reboot')used.add('sudo reboot');if(ctx.sudo&&(name==='shutdown'||name==='poweroff'||name==='halt'))used.add('sudo shutdown')}
+function setPass(user,p){if(user==='kali'){PW=p;try{localStorage.setItem('bikali-pw',p)}catch(e){}}updShadow(user)}
+function doPower(kind,ms){setTimeout(()=>{if(typeof powerAction==='function')powerAction(kind)},ms)}
+const bcast=k=>'\nBroadcast message from root@kali (pts/0) ('+dateStr()+'):\n\nThe system will '+(k==='reboot'?'reboot':'power off')+' now!\n\n';
+CMDS.passwd=(a,c)=>{const t=c.tab;const u=a.filter(x=>!x.startsWith('-'))[0];const target=u||(c.sudo?'root':USER);
+ if(typeof t.ask!=='function')return ER('passwd: interactive password entry is not available here\n');
+ if(target!=='kali'&&target!=='root')return ER(c.sudo?"passwd: user '"+target+"' does not exist\n":'passwd: You may not view or modify password information for '+target+'.\n');
+ if(target==='root'&&!c.sudo)return ER('passwd: You may not view or modify password information for root.\n');
+ return{out:'',err:'',code:0,proc:{start(done){let tries=0;const fail=m=>{t.out(m);done(10)};this.stop=()=>{t.sec=null;done(130)};
+  const newp=()=>t.ask('New password: ',p1=>{let bad=null;
+   if(!p1){t.out('No password has been supplied.\n');return fail('passwd: Authentication token manipulation error\npasswd: password unchanged\n')}
+   if(p1.length<8)bad='The password is shorter than 8 characters';else if(target==='kali'&&p1===PW)bad='The password is the same as the old one';else if(/^(password|12345678|kalikali|qwertyui|11111111)$/i.test(p1))bad='The password fails the dictionary check - it is based on a dictionary word';
+   if(bad){t.out('BAD PASSWORD: '+bad+'\n');if(++tries>=3)return fail('passwd: Have exhausted maximum number of retries for service\npasswd: password unchanged\n');return newp()}
+   t.ask('Retype new password: ',p2=>{if(p2!==p1)return fail('Sorry, passwords do not match.\npasswd: Authentication token manipulation error\npasswd: password unchanged\n');setPass(target,p1);used.add('passwd');t.out('passwd: password updated successfully\n');done(0)})});
+  if(c.sudo)newp();else{t.out('Changing password for '+target+'.\n');t.ask('Current password: ',cur=>{if(cur!==PW)return fail('passwd: Authentication token manipulation error\npasswd: password unchanged\n');newp()})}},
+  kill(){this.stop&&this.stop()}}}};
+const PWR_FAIL=(w)=>'Failed to '+w+' system via logind: Interactive authentication required.\nFailed to open initctl fifo: Permission denied\nFailed to talk to init daemon.\n';
+CMDS.reboot=(a,c)=>{if(!c.sudo)return ER(PWR_FAIL('reboot'));doPower('reboot',FAST?250:1200);return R0(bcast('reboot'))};
+CMDS.poweroff=(a,c)=>{if(!c.sudo)return ER(PWR_FAIL('power off'));doPower('poweroff',FAST?250:1200);return R0(bcast('poweroff'))};
+CMDS.halt=(a,c)=>{if(!c.sudo)return ER(PWR_FAIL('halt'));doPower('poweroff',FAST?250:1200);return R0(bcast('poweroff'))};
+CMDS.shutdown=(a,c)=>{let mode='poweroff',cancel=false,when=null;for(const x of a){if(x==='-c')cancel=true;else if(x==='-r')mode='reboot';else if(x==='-h'||x==='-P'||x==='-H')mode='poweroff';else if(x==='now'||/^\+\d+$/.test(x)||/^\d{1,2}:\d{2}$/.test(x))when=x}
+ if(!c.sudo)return ER('Failed to set wall message, ignoring: Interactive authentication required.\nCall to '+(mode==='reboot'?'Reboot':'PowerOff')+' failed: Interactive authentication required.\n');
+ if(cancel){if(SCHED){clearTimeout(SCHED.t);SCHED=null;return R0('')}return ER('shutdown: no scheduled shutdown to cancel.\n')}
+ let ms=60000;if(when==='now')ms=0;else if(/^\+\d+$/.test(when||''))ms=+when.slice(1)*60000;else if(when&&when.includes(':')){const[h,m]=when.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);if(d<=new Date())d.setDate(d.getDate()+1);ms=d-Date.now()}
+ if(ms===0){doPower(mode,FAST?250:1200);return R0(bcast(mode))}
+ if(SCHED)clearTimeout(SCHED.t);const at=new Date(Date.now()+ms);SCHED={t:setTimeout(()=>{SCHED=null;doPower(mode,0)},ms),mode,at};return R0('Shutdown scheduled for '+dateStr(at)+", use 'shutdown -c' to cancel.\n")};
+CMDS.su=()=>ER('su: this simulator does not switch users. Put sudo in front of a command instead, for example: sudo ls /root\n');
+CMDS.groups=()=>R0('kali adm sudo users\n');
+CMDS.who=()=>R0('kali     tty7         '+dateISO(SESSION).slice(0,16)+' (:0)\n');
+CMDS.w=()=>R0(' '+new Date().toTimeString().slice(0,8)+' up '+Math.max(1,Math.round((Date.now()-BOOT)/60000))+' min,  1 user,  load average: 0.08, 0.04, 0.01\nUSER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU WHAT\nkali     tty7     :0               '+dateISO(SESSION).slice(11,16)+'    12:00   0.01s  0.00s xfce4-session\n');
+CMDS.last=()=>R0('kali     tty7         :0               '+dateStr(new Date(SESSION)).slice(0,16)+'   still logged in\nreboot   system boot  6.12.13-amd64    '+dateStr(new Date(BOOT)).slice(0,16)+'   still running\n\nwtmp begins '+dateStr(new Date(BOOT-86400000*30))+'\n');
+CMDS.uptime=()=>{const m=Math.max(1,Math.round((Date.now()-BOOT)/60000));return R0(' '+new Date().toTimeString().slice(0,8)+' up '+(m<60?m+' min':Math.floor(m/60)+':'+p2(m%60))+',  1 user,  load average: 0.08, 0.04, 0.01\n')};
+CMDS.free=(a)=>{const h=a.some(x=>/h/.test(x));return R0(h?'               total        used        free      shared  buff/cache   available\nMem:           3.8Gi       1.1Gi       1.9Gi        14Mi       867Mi       2.4Gi\nSwap:          1.0Gi          0B       1.0Gi\n':'               total        used        free      shared  buff/cache   available\nMem:         3994112     1153024     1990656       14336      887296     2519040\nSwap:        1048572           0     1048572\n')};
+CMDS.df=(a)=>{const h=a.some(x=>/h/.test(x));return R0(h?'Filesystem      Size  Used Avail Use% Mounted on\nudev            1.9G     0  1.9G   0% /dev\ntmpfs           392M  1.3M  391M   1% /run\n/dev/sda1        79G   16G   59G  21% /\ntmpfs           2.0G     0  2.0G   0% /dev/shm\n':'Filesystem     1K-blocks     Used Available Use% Mounted on\nudev             1980000        0   1980000   0% /dev\ntmpfs             401000     1300    399700   1% /run\n/dev/sda1       82500000 16800000  61700000  21% /\ntmpfs            2000000        0   2000000   0% /dev/shm\n')};
+const PROCS=[['root',1,'/sbin/init splash'],['root',412,'/usr/lib/systemd/systemd-journald'],['root',589,'/usr/sbin/NetworkManager --no-daemon'],['root',612,'/sbin/dhclient -d eth0'],['root',845,'/usr/sbin/cupsd -l'],['kali',1204,'/usr/bin/zsh'],['kali',1388,'xfce4-terminal']];
+CMDS.ps=(a,c)=>{if(!a.length)return R0('    PID TTY          TIME CMD\n   1204 pts/0    00:00:00 zsh\n   2931 pts/0    00:00:00 ps\n');
+ return R0('USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND\n'+PROCS.concat([['kali',2931,'ps '+a.join(' ')]]).map(p=>p[0].padEnd(8)+String(p[1]).padStart(7)+'  0.0  0.4 '+String(20000+p[1]*3).padStart(6)+' '+String(4000+p[1]).padStart(5)+' '+(p[0]==='kali'?'pts/0':'?').padEnd(8)+' Ss   '+p2(new Date(BOOT).getHours())+':'+p2(new Date(BOOT).getMinutes())+'   0:00 '+p[2]).join('\n')+'\n')};
+CMDS.env=CMDS.printenv=(a,c)=>{const e=Object.assign({TERM:'xterm-256color',DISPLAY:':0'},ENVV(c.tab),c.tab.vars);if(a[0])return e[a[0]]!==undefined?R0(e[a[0]]+'\n'):R0('',1);return R0(Object.keys(e).map(k=>k+'='+e[k]).join('\n')+'\n')};
+const BUILTINS=['cd','echo','export','history','exit','pwd','clear'];
+CMDS.which=(a)=>{let out='',code=0;for(const x of a.filter(y=>!y.startsWith('-'))){if(BUILTINS.includes(x)&&x!=='pwd')out+=x+': shell built-in command\n';else if(CMDS[x])out+='/usr/bin/'+x+'\n';else{out+=x+' not found\n';code=1}}return{out,err:'',code}};
+CMDS.type=(a)=>{let out='',code=0;for(const x of a){if(BUILTINS.includes(x))out+=x+' is a shell builtin\n';else if(CMDS[x])out+=x+' is /usr/bin/'+x+'\n';else{out+='type: '+x+' not found\n';code=1}}return{out,err:'',code}};
+CMDS.whereis=(a)=>R0(a.filter(x=>!x.startsWith('-')).map(x=>x+':'+(CMDS[x]?' /usr/bin/'+x+' /usr/share/man/man1/'+x+'.1.gz':'')).join('\n')+'\n');
+CMDS.less=CMDS.more=(a,c)=>CMDS.cat(a.filter(x=>!x.startsWith('-')),c);
+CMDS.lsb_release=(a)=>R0(a.includes('-a')?'No LSB modules are available.\nDistributor ID:\tKali\nDescription:\tKali GNU/Linux Rolling\nRelease:\t2025.3\nCodename:\tkali-rolling\n':'No LSB modules are available.\n');
+CMDS.hostnamectl=()=>R0(' Static hostname: kali\n       Icon name: computer-vm\n         Chassis: vm\n      Machine ID: 3f1c9a0e5b7d4c2c8a6e1d0f9b8a7c65\n    Virtualization: oracle\nOperating System: Kali GNU/Linux Rolling\n          Kernel: Linux 6.12.13-amd64\n    Architecture: x86-64\n');
+CMDS.ifconfig=()=>R0('eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500\n        inet '+NET.ip+'  netmask 255.255.255.0  broadcast 192.168.56.255\n        inet6 fe80::a00:27ff:fe3a:5c9e  prefixlen 64  scopeid 0x20<link>\n        ether '+NET.mac+'  txqueuelen 1000  (Ethernet)\n        RX packets 1523  bytes 1802341 (1.7 MiB)\n        RX errors 0  dropped 0  overruns 0  frame 0\n        TX packets 987  bytes 112304 (109.6 KiB)\n        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0\n\nlo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536\n        inet 127.0.0.1  netmask 255.0.0.0\n        inet6 ::1  prefixlen 128  scopeid 0x10<host>\n        loop  txqueuelen 1000  (Local Loopback)\n        RX packets 64  bytes 5120 (5.0 KiB)\n        TX packets 64  bytes 5120 (5.0 KiB)\n\n');
+CMDS.route=()=>R0('Kernel IP routing table\nDestination     Gateway         Genmask         Flags Metric Ref    Use Iface\n0.0.0.0         '+NET.gw+'    0.0.0.0         UG    100    0        0 eth0\n192.168.56.0    0.0.0.0         255.255.255.0   U     100    0        0 eth0\n');
+CMDS.arp=()=>R0('_gateway (192.168.56.1) at 0a:00:27:00:00:00 [ether] on eth0\n? (192.168.56.100) at 08:00:27:5b:2d:11 [ether] on eth0\n');
+CMDS.host=(a)=>{const n=a.filter(x=>!x.startsWith('-'))[0];if(!n)return ER('Usage: host [-aCdilrTvVw] [-c class] [-N ndots] [-t type] [-W time]\n',1);const h=HOSTS[n.toLowerCase()];if(!h||h.ip==='127.0.0.1')return ER('Host '+n+' not found: 3(NXDOMAIN)\n',1);return R0(n+' has address '+h.ip+'\n'+(h.v6?n+' has IPv6 address '+h.v6+'\n':'')+((h.mx||[]).map(m=>n+' mail is handled by '+m+'\n').join('')))};
+CMDS.seq=(a)=>{const n=a.map(Number);if(!n.length||n.some(isNaN))return ER("seq: invalid floating point argument: '"+(a[0]||'')+"'\n");let s=1,st=1,e;if(n.length===1)e=n[0];else if(n.length===2){s=n[0];e=n[1]}else{s=n[0];st=n[1];e=n[2]}if(!st)return ER('seq: invalid Zero increment value: 0\n');const o=[];for(let i=s;st>0?i<=e:i>=e;i+=st){o.push(i);if(o.length>5000)break}return R0(o.join('\n')+(o.length?'\n':''))};
+CMDS.cal=()=>{const d=new Date(),y=d.getFullYear(),m=d.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),nm=['January','February','March','April','May','June','July','August','September','October','November','December'];let t=nm[m]+' '+y;t=' '.repeat(Math.max(0,Math.floor((20-t.length)/2)))+t;let o=t+'\nSu Mo Tu We Th Fr Sa\n'+'   '.repeat(first);for(let i=1;i<=days;i++)o+=String(i).padStart(2)+((first+i)%7===0||i===days?'\n':' ');return R0(o)};
+CMDS.printf=(a)=>{if(!a.length)return ER('printf: usage: printf format [arguments ...]\n',2);const fmt=a[0];const args=a.slice(1);const unesc=s=>s.replace(/\\(n|t|r|\\|")/g,(m,x)=>({n:'\n',t:'\t',r:'\r','\\':'\\','"':'"'}[x]));
+ const once=()=>{let used2=0;const r=unesc(fmt).replace(/%(-?\d*)(s|d|i|f|x|%)/g,(m,w,t)=>{if(t==='%')return'%';const v=args.length?args.shift():'';used2++;let s=t==='d'||t==='i'?String(parseInt(v,10)||0):t==='f'?(parseFloat(v)||0).toFixed(6):t==='x'?(parseInt(v,10)||0).toString(16):v;const n=parseInt(w,10);if(n)s=n<0?s.padEnd(-n):s.padStart(n);return s});return{r,used2}};
+ let res=once(),out=res.r;while(args.length&&res.used2){res=once();out+=res.r}return R0(out)};
+CMDS.tee=(a,c)=>{const app=a.includes('-a');const fs=a.filter(x=>!x.startsWith('-'));if(c.stdin==null)return ER('tee: reading from the keyboard is not supported here; pipe text into it\n');let err='';for(const f of fs){const e=put(norm(tilde(f),c.tab.cwd),c.stdin,{append:app,sudo:c.sudo,owner:c.sudo?'root':USER});if(e)err+='tee: '+f+': '+e+'\n'}return{out:c.stdin,err,code:err?1:0}};
+CMDS.chown=(a,c)=>{const fl={},p=[];a.forEach(x=>{if(/^-[a-zA-Z]+$/.test(x))for(const ch of x.slice(1))fl[ch]=1;else p.push(x)});if(p.length<2)return ER(p.length?"chown: missing operand after '"+p[0]+"'\nTry 'chown --help' for more information.\n":"chown: missing operand\nTry 'chown --help' for more information.\n");
+ const spec=p.shift(),u=spec.split(':')[0]||null;if(u&&!['kali','root'].includes(u))return ER("chown: invalid user: '"+spec+"'\n");let err='',code=0;const apply=n=>{if(u)n.o=u;if(fl.R&&n.ch)for(const k in n.ch)apply(n.ch[k])};
+ for(const x of p){const n=getN(norm(tilde(x),c.tab.cwd));if(!n){err+="chown: cannot access '"+x+"': No such file or directory\n";code=1;continue}if(!c.sudo&&!(u===USER&&n.o===USER)){err+="chown: changing ownership of '"+x+"': Operation not permitted\n";code=1;continue}apply(n)}return{out:'',err,code}};
+CMDS.find=(a,c)=>{const starts=[];let i=0;while(i<a.length&&!a[i].startsWith('-')){starts.push(a[i]);i++}if(!starts.length)starts.push('.');let nm=null,inm=false,ty=null,md=Infinity,mn=0,emp=false;
+ for(;i<a.length;i++){const x=a[i];if(x==='-name'||x==='-iname'){nm=a[++i];inm=x==='-iname'}else if(x==='-type')ty=a[++i];else if(x==='-maxdepth')md=+a[++i];else if(x==='-mindepth')mn=+a[++i];else if(x==='-empty')emp=true;else if(x!=='-print')return ER("find: unknown predicate `"+x+"'\n",1)}
+ const re=nm?new RegExp('^'+nm.replace(/[.+^${}()|\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\?/g,'.')+'$',inm?'i':''):null;let out='',err='';
+ const walk=(dp,n,depth)=>{const isD=n.t==='d',base=dp.slice(dp.lastIndexOf('/')+1)||dp;if(depth>=mn&&(!re||re.test(base))&&(!ty||(ty==='d'?isD:ty==='f'?!isD:true))&&(!emp||(isD?!Object.keys(n.ch).length:!n.c)))out+=dp+'\n';if(isD&&depth<md)for(const k of Object.keys(n.ch).sort())walk(dp.replace(/\/$/,'')+'/'+k,n.ch[k],depth+1)};
+ for(const s of starts){const n=getN(norm(tilde(s),c.tab.cwd));if(!n){err+="find: '"+s+"': No such file or directory\n";continue}walk(s,n,0)}return{out,err,code:err?1:0}};
+CMDS.tree=(a,c)=>{const all=a.includes('-a'),p=a.filter(x=>!x.startsWith('-'))[0]||'.',n=getN(norm(tilde(p),c.tab.cwd));if(!n||n.t!=='d')return{out:p+' [error opening dir]\n\n0 directories, 0 files\n',err:'',code:2};
+ let d=0,f=0;const col=(nm,x)=>c.tty&&x.t==='d'?'\x1b[1;34m'+nm+'\x1b[0m':nm;let out=col(p,n)+'\n';
+ const walk=(node,pre)=>{const names=sortNames(Object.keys(node.ch).filter(x=>all||!x.startsWith('.')));names.forEach((nm,i)=>{const last=i===names.length-1,ch=node.ch[nm];out+=pre+(last?'└── ':'├── ')+col(nm,ch)+'\n';if(ch.t==='d'){d++;walk(ch,pre+(last?'    ':'│   '))}else f++})};
+ walk(n,'');return R0(out+'\n'+d+' director'+(d===1?'y':'ies')+', '+f+' file'+(f===1?'':'s')+'\n')};
+CMDS.stat=(a,c)=>{if(!a.length)return ER("stat: missing operand\nTry 'stat --help' for more information.\n");let out='',err='',code=0;
+ for(const x of a.filter(y=>!y.startsWith('-'))){const abs=norm(tilde(x),c.tab.cwd),n=getN(abs);if(!n){err+="stat: cannot statx '"+x+"': No such file or directory\n";code=1;continue}
+  let h=0;for(const ch of abs)h=(h*31+ch.charCodeAt(0))>>>0;const sz=fsize(n),oct=(n.m&0o777).toString(8).padStart(4,'0'),own=n.o,uid=own==='root'?0:1000;
+  out+='  File: '+x+'\n  Size: '+String(sz).padEnd(10)+'\tBlocks: '+String(sz?Math.ceil(sz/4096)*8:0).padEnd(10)+' IO Block: 4096   '+(n.t==='d'?'directory':sz?'regular file':'regular empty file')+'\nDevice: 801h/2049d\tInode: '+(131000+h%9000)+'      Links: '+(n.t==='d'?2:1)+'\nAccess: ('+oct+'/'+modeStr(n)+')  Uid: ( '+String(uid).padStart(4)+'/'+own.padStart(7)+')   Gid: ( '+String(uid).padStart(4)+'/'+own.padStart(7)+')\nAccess: '+dateISO(n.mt)+'\nModify: '+dateISO(n.mt)+'\nChange: '+dateISO(n.mt)+'\n Birth: -\n'}
+ return{out,err,code}};
+CMDS.file=(a,c)=>{let out='',err='',code=0;for(const x of a.filter(y=>!y.startsWith('-'))){const n=getN(norm(tilde(x),c.tab.cwd));if(!n){out+=x+': cannot open `'+x+"' (No such file or directory)\n";code=1;continue}
+  let d;if(n.t==='d')d='directory';else if(n.pcap)d='pcap capture file, microsecond ts (little-endian) - version 2.4 (Ethernet, capture length 262144)';else if(!n.c)d='empty';else if(/^#!.*(ba)?sh/.test(n.c))d='Bourne-Again shell script, ASCII text'+(n.m&0o111?' executable':'');else if(/<html/i.test(n.c))d='HTML document, ASCII text';else if(/[^\x00-\x7f]/.test(n.c))d='Unicode text, UTF-8 text';else d='ASCII text';out+=x+': '+d+'\n'}return{out,err,code}};
+const duKB=n=>n.t==='f'?(fsize(n)?Math.ceil(fsize(n)/4096)*4:0):4+Object.values(n.ch).reduce((s,x)=>s+duKB(x),0);
+const humKB=kb=>kb<1024?kb+'K':kb<1048576?(kb/1024).toFixed(kb%1024?1:0)+'M':(kb/1048576).toFixed(1)+'G';
+CMDS.du=(a,c)=>{const fl={},ps=[];a.forEach(x=>{if(/^-[a-zA-Z]+$/.test(x))for(const ch of x.slice(1))fl[ch]=1;else ps.push(x)});if(!ps.length)ps.push('.');let out='',err='';const fmt=kb=>fl.h?humKB(kb):String(kb);
+ for(const p of ps){const n=getN(norm(tilde(p),c.tab.cwd));if(!n){err+="du: cannot access '"+p+"': No such file or directory\n";continue}if(fl.s||n.t==='f'){out+=fmt(duKB(n))+'\t'+p+'\n';continue}
+  const walk=(node,pt)=>{for(const k of Object.keys(node.ch).sort())if(node.ch[k].t==='d')walk(node.ch[k],pt+'/'+k);out+=fmt(duKB(node))+'\t'+pt+'\n'};walk(n,p.replace(/\/$/,''))}return{out,err,code:err?1:0}};
+CMDS.cut=(a,c)=>{let d='\t',fs=null,cs=null;const files=[];for(let i=0;i<a.length;i++){const x=a[i];if(x==='-d')d=a[++i];else if(x.startsWith('-d')&&x.length>2)d=x.slice(2);else if(x==='-f')fs=a[++i];else if(x.startsWith('-f'))fs=x.slice(2);else if(x==='-c')cs=a[++i];else if(x.startsWith('-c'))cs=x.slice(2);else files.push(x)}
+ if(!fs&&!cs)return ER("cut: you must specify a list of bytes, characters, or fields\nTry 'cut --help' for more information.\n");
+ const rng=s=>s.split(',').map(p=>{const m=/^(\d*)-(\d*)$/.exec(p);return m?[m[1]?+m[1]:1,m[2]?+m[2]:Infinity]:[+p,+p]});const inR=(i,set)=>set.some(r=>i>=r[0]&&i<=r[1]);
+ const src=files.length?readF(files[0],c,'cut'):{t:c.stdin||''};if(src.e)return ER(src.e);
+ const out=textLines(src.t).map(l=>{if(fs){if(!l.includes(d))return l;const r=rng(fs);return l.split(d).filter((_,i)=>inR(i+1,r)).join(d)}const r=rng(cs);return[...l].filter((_,i)=>inR(i+1,r)).join('')}).join('\n');return R0(out?out+'\n':'')};
+function trSet(s){s=s.replace(/\[:upper:\]/g,'A-Z').replace(/\[:lower:\]/g,'a-z').replace(/\[:digit:\]/g,'0-9').replace(/\[:space:\]/g,' \t\n').replace(/\[:alpha:\]/g,'A-Za-z');let o='';for(let i=0;i<s.length;i++){if(s[i+1]==='-'&&i+2<s.length){for(let k=s.charCodeAt(i);k<=s.charCodeAt(i+2);k++)o+=String.fromCharCode(k);i+=2}else if(s[i]==='\\'&&i+1<s.length){const n=s[++i];o+=n==='n'?'\n':n==='t'?'\t':n}else o+=s[i]}return o}
+CMDS.tr=(a,c)=>{let del=false,sq=false;const sets=[];for(const x of a){if(/^-[ds]+$/.test(x)){if(x.includes('d'))del=true;if(x.includes('s'))sq=true}else sets.push(x)}
+ if(c.stdin==null)return ER('tr: reading from the keyboard is not supported here; pipe text into it\n');if(!sets.length)return ER("tr: missing operand\nTry 'tr --help' for more information.\n");
+ const s1=trSet(sets[0]),s2=sets[1]!==undefined?trSet(sets[1]):'';let o='',prev=null;for(const ch of c.stdin){const i=s1.indexOf(ch);let r=ch;if(i>=0){if(del)continue;if(s2)r=s2[Math.min(i,s2.length-1)]}if(sq&&i>=0&&prev===r)continue;o+=r;prev=r}return R0(o)};
+function awkPrint(src,f,line,nr){const segs=[''];let i=0;while(i<src.length){const ch=src[i];
+ if(ch===','){segs.push('');i++;continue}
+ if(ch==='"'){let j=i+1,s='';while(j<src.length&&src[j]!=='"'){if(src[j]==='\\'&&j+1<src.length){const n=src[++j];s+=n==='n'?'\n':n==='t'?'\t':n}else s+=src[j];j++}segs[segs.length-1]+=s;i=j+1;continue}
+ if(ch==='$'){const m=/^\$(NF|\d+)/.exec(src.slice(i));if(m){const k=m[1]==='NF'?f.length-1:+m[1];segs[segs.length-1]+=k===0?line:(f[k]!==undefined?f[k]:'');i+=m[0].length;continue}}
+ const m2=/^(NR|NF)/.exec(src.slice(i));if(m2){segs[segs.length-1]+=m2[1]==='NR'?nr:f.length-1;i+=2;continue}i++}return segs.join(' ')}
+CMDS.awk=(a,c)=>{let F=null,prog=null;const files=[];for(let i=0;i<a.length;i++){const x=a[i];if(x==='-F')F=a[++i];else if(x.startsWith('-F'))F=x.slice(2);else if(prog===null)prog=x;else files.push(x)}
+ if(prog===null)return ER("usage: awk [-F fs] 'program' [file ...]\n",2);
+ const m=/^\s*(?:\/((?:[^\/\\]|\\.)*)\/)?\s*(?:\{\s*print\b(.*?)\s*;?\s*\})?\s*$/s.exec(prog);if(!m||(m[1]==null&&m[2]==null))return ER("awk: the simulator supports programs like '{print $1}' or '/pattern/ {print $2}'\n",2);
+ const pat=m[1]!=null?new RegExp(m[1]):null,pr=m[2]!=null?m[2].trim():null;const src=files.length?readF(files[0],c,'awk'):{t:c.stdin||''};if(src.e)return ER(src.e,2);let out='',nr=0;
+ for(const line of textLines(src.t)){nr++;if(pat&&!pat.test(line))continue;let fl;if(F===null||F===' ')fl=line.trim()?line.trim().split(/\s+/):[];else fl=F.length===1?line.split(F):line.split(new RegExp(F));out+=(pr?awkPrint(pr,[line].concat(fl),line,nr):line)+'\n'}return R0(out)};
+CMDS.diff=(a,c)=>{const f=a.filter(x=>!x.startsWith('-'));if(f.length<2)return ER("diff: missing operand after '"+(f[0]||'diff')+"'\ndiff: Try 'diff --help' for more information.\n",2);const A=readF(f[0],c,'diff'),B=readF(f[1],c,'diff');if(A.e)return ER(A.e,2);if(B.e)return ER(B.e,2);
+ const x=textLines(A.t),y=textLines(B.t),n=x.length,m=y.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=x[i]===y[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ let i=0,j=0,out='';const rg=(s,e)=>e-s===1?String(s+1):(s+1)+','+e;
+ while(i<n||j<m){if(i<n&&j<m&&x[i]===y[j]){i++;j++;continue}const si=i,sj=j;while((i<n||j<m)&&!(i<n&&j<m&&x[i]===y[j])){if(j>=m||(i<n&&L[i+1][j]>=L[i][j+1]))i++;else j++}
+  const del=i-si,add=j-sj,op=del&&add?'c':del?'d':'a';out+=(del?rg(si,i):String(si))+op+(add?rg(sj,j):String(sj))+'\n';for(let k=si;k<i;k++)out+='< '+x[k]+'\n';if(del&&add)out+='---\n';for(let k=sj;k<j;k++)out+='> '+y[k]+'\n'}
+ return R0(out,out?1:0)};
+/* manual pages */
+const MANTXT=String.raw`pwd¦print the current working directory¦pwd¦pwd
+ls¦list files and folders¦ls [-lahRd] [PATH]...¦ls ;; ls -la ~/Desktop ;; ls -R
+cd¦change directory¦cd [DIR]¦cd ~/Desktop ;; cd .. ;; cd -
+mkdir¦create directories¦mkdir [-p] DIR...¦mkdir kali-lab ;; mkdir -p a/b/c
+rmdir¦remove EMPTY directories¦rmdir [-p] DIR...¦rmdir oops ;; rmdir -p a/b/c
+touch¦create an empty file or update its time¦touch FILE...¦touch notes.txt
+cat¦print files¦cat [-n] FILE...¦cat targets.txt ;; cat /etc/passwd
+head¦show the first lines¦head [-n N] [FILE]¦head -n 5 scan.txt
+tail¦show the last lines¦tail [-n N] [FILE]¦tail -n 5 scan.txt
+wc¦count lines, words and bytes¦wc [-lwc] [FILE]¦wc -l notes.txt
+sort¦sort lines¦sort [-rnu] [FILE]¦sort names.txt ;; sort -n numbers.txt
+uniq¦remove repeated neighbouring lines¦uniq [-c] [FILE]¦sort names.txt | uniq -c
+cp¦copy files¦cp [-r] SRC... DEST¦cp a.txt b.txt ;; cp -r folder backup
+mv¦move or rename¦mv SRC... DEST¦mv old.txt new.txt
+rm¦remove files (-r for folders)¦rm [-rf] PATH...¦rm oops.txt ;; rm -r oldfolder
+chmod¦change permissions¦chmod MODE FILE...¦chmod +x script.sh ;; chmod 600 secret.txt
+chown¦change the owner (needs sudo)¦sudo chown [-R] USER FILE...¦sudo chown root notes.txt
+shred¦overwrite then delete a file¦shred [-vuz] [-n N] FILE...¦shred -v -u -n 3 secret.txt
+echo¦print text¦echo [-ne] TEXT...¦echo hello > a.txt ;; echo hello >> a.txt
+printf¦print formatted text¦printf FORMAT [ARG]...¦printf '%s is %d\n' kali 1
+grep¦search text¦grep [-ivcnoErw] PATTERN [FILE]...¦grep open scan.txt ;; grep -r password ~/Documents
+sed¦edit text streams¦sed [-nEi] 's/old/new/g' [FILE]¦sed 's/open/OPEN/' scan.txt
+awk¦process columns¦awk [-Fx] '{print $1,$3}' [FILE]¦awk '{print $1}' scan.txt ;; awk -F: '{print $1}' /etc/passwd
+cut¦cut columns out of lines¦cut -d X -f N [FILE]¦cut -d: -f1 /etc/passwd
+tr¦translate characters¦tr [-ds] SET1 [SET2]¦echo hello | tr a-z A-Z
+tee¦write to the screen and a file¦tee [-a] FILE¦ls | tee list.txt
+diff¦compare two files¦diff FILE1 FILE2¦diff a.txt b.txt
+find¦search for files¦find [PATH] [-name PAT] [-type f or d] [-maxdepth N]¦find ~ -name '*.txt' ;; find . -type d
+tree¦show folders as a tree¦tree [-a] [DIR]¦tree ~/Desktop
+stat¦show file details¦stat FILE...¦stat notes.txt
+file¦detect the file type¦file FILE...¦file script.sh
+du¦folder size¦du [-sh] [PATH]...¦du -sh ~/Desktop
+df¦disk space¦df [-h]¦df -h
+free¦memory use¦free [-h]¦free -h
+uptime¦how long the system has run¦uptime¦uptime
+ps¦list processes¦ps [aux]¦ps aux
+env¦show environment variables¦env  or  printenv [NAME]¦printenv HOME
+which¦locate a command¦which CMD...¦which nmap
+whereis¦locate command files¦whereis CMD...¦whereis ls
+man¦show a manual page¦man COMMAND¦man grep
+base64¦encode or decode base64¦base64 [-d or --decode] [FILE]¦echo -n hello | base64 ;; echo aGVsbG8= | base64 --decode
+sudo¦run a command as administrator¦sudo COMMAND¦sudo apt update ;; sudo reboot
+passwd¦change your password¦passwd [USER]¦passwd ;; sudo passwd kali
+reboot¦restart the machine¦sudo reboot¦sudo reboot
+shutdown¦power off, reboot or schedule it¦sudo shutdown [-h or -r] [now or +MIN]¦sudo shutdown now ;; sudo shutdown -r +5 ;; sudo shutdown -c
+poweroff¦power off immediately¦sudo poweroff¦sudo poweroff
+halt¦stop the system¦sudo halt¦sudo halt
+hostname¦show the hostname or IPs¦hostname [-I]¦hostname -I
+ip¦show addresses and routes¦ip a  or  ip route¦ip a ;; ip route
+ifconfig¦older interface listing¦ifconfig¦ifconfig
+route¦show the routing table¦route -n¦route -n
+arp¦show the neighbour table¦arp -a¦arp -a
+host¦short DNS lookup¦host NAME¦host scanme.nmap.org
+ping¦test reachability¦ping [-c N] HOST¦ping -c 4 192.168.56.1
+traceroute¦show the path to a host¦traceroute [-n] HOST¦traceroute -n scanme.nmap.org
+nslookup¦DNS lookup¦nslookup NAME¦nslookup scanme.nmap.org
+dig¦detailed DNS lookup¦dig NAME [TYPE] [+short]¦dig nmap.org MX +short
+whois¦domain registration info¦whois DOMAIN¦whois nmap.org
+arp-scan¦find hosts on your LAN¦sudo arp-scan --localnet¦sudo arp-scan --localnet
+ss¦list sockets¦ss -tulnp¦sudo ss -tulnp
+netstat¦list sockets (older tool)¦netstat -tulnp¦netstat -tulnp
+nmap¦port scanner¦nmap [-sV] [-A] [-p PORTS] [-oN FILE] TARGET¦nmap -sV -p 22,80 scanme.nmap.org
+curl¦transfer data from URLs¦curl [-sIiv] [-o FILE] URL¦curl -I http://scanme.nmap.org
+wget¦download files¦wget [-q] [-O FILE] URL¦wget -q http://scanme.nmap.org -O index.html
+nc¦raw TCP connections¦nc [-vz] [-w SEC] HOST PORT¦nc -v -w 3 scanme.nmap.org 22
+tcpdump¦capture packets¦sudo tcpdump -i eth0 -nn [-c N] [-w FILE] [FILTER]¦sudo tcpdump -i eth0 -nn -c 20 host scanme.nmap.org -w web.pcap ;; tcpdump -nn -r web.pcap
+wireshark¦open a capture file (viewer)¦wireshark FILE.pcap¦wireshark captures/web.pcap &
+history¦show command history¦history¦history
+date¦show the date and time¦date¦date
+cal¦show a calendar¦cal¦cal
+seq¦print a number sequence¦seq [FIRST [STEP]] LAST¦seq 5 ;; seq 2 2 10
+who¦who is logged in¦who¦who
+w¦who is logged in and what they run¦w¦w
+last¦login history¦last¦last
+groups¦show your groups¦groups¦groups
+id¦show user and group ids¦id¦id
+whoami¦show your user name¦whoami¦whoami
+uname¦system information¦uname [-a]¦uname -a
+lsb_release¦distribution information¦lsb_release -a¦lsb_release -a
+hostnamectl¦host and OS summary¦hostnamectl¦hostnamectl
+clear¦clear the screen¦clear  (or Ctrl+L)¦clear
+less¦read a file (prints it)¦less FILE¦less /etc/passwd
+apt¦install software (needs sudo)¦sudo apt install PACKAGE¦sudo apt install traceroute
+bash¦run a script¦bash SCRIPT¦bash build_report.sh
+su¦switch user (not in the simulator)¦su¦use sudo instead`;
+const MAN={};MANTXT.split('\n').forEach(l=>{const p=l.split('¦');if(p.length>=4)MAN[p[0]]=[p[1],p[2],p[3]]});
+const manEx=(m,pre)=>m[2].split(';;').map(x=>pre+x.trim()).join('\n');
+const manPage=n=>{const m=MAN[n];return'NAME\n       '+n+' - '+m[0]+'\n\nSYNOPSIS\n       '+m[1]+'\n\nEXAMPLES\n'+manEx(m,'       ')+'\n\n(Simulated manual page for training. On real Kali use: man '+n+')\n'};
+const manHelp=n=>{const m=MAN[n];return'Usage: '+m[1]+'\n  '+m[0]+'\nExamples:\n'+manEx(m,'  ')+'\n'};
+CMDS.man=(a)=>{const n=a.filter(x=>!x.startsWith('-'))[0];if(!n)return ER("What manual page do you want?\nFor example, try 'man man'.\n",1);if(!MAN[n])return ER('No manual entry for '+n+'\n',16);return R0(manPage(n))};
+CMDS.help=()=>R0(['\x1b[1;36mBlack Ice Kali Terminal Simulator\x1b[0m: commands you can practise','','  Files:     pwd ls cd mkdir rmdir touch cat head tail cp mv rm chmod chown shred echo printf less','  Find:      find tree stat file du df which whereis man  (and COMMAND --help)','  Text:      grep (-r too) sed awk cut tr sort uniq wc diff tee base64 (with --decode)','  Accounts:  sudo passwd whoami id groups who w last','  System:    uptime free ps env date cal seq uname lsb_release hostnamectl history clear apt','  Power:     sudo reboot   sudo shutdown now   sudo poweroff   (sudo shutdown -c cancels)','  Network:   ip a | ip route | hostname -I | ifconfig | route -n | arp -a | host','             ping traceroute ss netstat nslookup dig whois arp-scan nmap curl wget nc tcpdump wireshark','  Scripts:   ./script.sh  or  bash script.sh   (needs chmod +x for ./)','','Shell features: pipes |  redirects > >> 2>/dev/null  heredoc << EOF  variables $VAR','                command substitution $(...)  && ||  globs *  Tab completion  history (Up/Down)','','Made a mistake? rm file deletes a file. rmdir folder deletes an EMPTY folder. rm -r folder deletes a folder and everything in it.','Forgot what a command does? Try: man grep   or   grep --help','Tip: network tools show simulated sample results. Practice here, then repeat on real Kali.',''].join('\n'));
 /*UI*/
 </script>
 <script>
@@ -588,16 +835,16 @@ const CHIPS=['pwd','ls','cd','mkdir','cat','head','tail','touch','cp','mv','rm',
 function ansi(s){s=esc(s).replace(/\x1b\[K/g,'');let open=false;const r=s.replace(/\x1b\[([0-9;]*)m/g,(m,cd)=>{let o=open?'</span>':'';open=false;const c=cd.split(';').filter(x=>x!==''&&x!=='0');if(c.length){o+='<span class="'+c.map(x=>'a'+x).join(' ')+'">';open=true}return o});return r+(open?'</span>':'')}
 let tabs=[],act=null,tid=0,saveT=null;
 function persist(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('bikali-fs',JSON.stringify(R));localStorage.setItem('bikali-hist',JSON.stringify(HIST.slice(-200)));localStorage.setItem('bikali-used',JSON.stringify([...used]));localStorage.setItem('bikali-fast',FAST?'1':'0')}catch(e){}renderChips()},300)}
-function renderChips(){$('#chips').innerHTML=CHIPS.map(c=>'<span class="'+(used.has(c)?'on':'')+'">'+esc(c)+'</span>').join('');const n=CHIPS.filter(c=>used.has(c)).length;$('#cnt').textContent=n+'/'+CHIPS.length;$('#pbar').style.width=(n/CHIPS.length*100)+'%'}
+function renderChips(){$('#chips').innerHTML=CHIPS.map(c=>'<span class="'+(used.has(c)?'on':'')+'">'+esc(c)+'</span>').join('');const n=CHIPS.filter(c=>used.has(c)).length;$('#cnt').textContent=n+'/'+CHIPS.length;$('#pbar').style.width=(n/CHIPS.length*100)+'%';if(typeof renderBonus==='function')renderBonus()}
 function promptHtml(t){return '<span class="br">┌──(</span><span class="un">kali㉿kali</span><span class="br">)-[</span><span class="pa">'+esc(disp(t.cwd))+'</span><span class="br">]</span>'}
 function outText(t,s){if(!s)return;t.log.insertAdjacentHTML('beforeend',ansi(s));t.lastNL=s.endsWith('\n');t.el.scrollTop=t.el.scrollHeight}
 function echoLine(t,line){t.log.insertAdjacentHTML('beforeend',promptHtml(t)+'\n<span class="br">└─</span><span class="un">$</span> '+esc(line)+'\n');t.lastNL=true}
-function setPrompt(t){if(t.pw){t.p1.style.display='none';t.p2.textContent='[sudo] password for kali: ';t.inp.type='password'}else if(t.hd){t.p1.style.display='none';t.p2.textContent='> ';t.inp.type='text'}else{t.p1.style.display='';t.p1.innerHTML=promptHtml(t);t.p2.textContent='└─$ ';t.inp.type='text'}
+function setPrompt(t){if(t.sec){t.p1.style.display='none';t.p2.textContent=t.sec.prompt;t.inp.type='password'}else if(t.pw){t.p1.style.display='none';t.p2.textContent='[sudo] password for kali: ';t.inp.type='password'}else if(t.hd){t.p1.style.display='none';t.p2.textContent='> ';t.inp.type='text'}else{t.p1.style.display='';t.p1.innerHTML=promptHtml(t);t.p2.textContent='└─$ ';t.inp.type='text'}
  if(t===act)$('#ttl').textContent='kali@kali: '+disp(t.cwd);t.title.textContent='Terminal '+t.id+' · '+(t.cwd===HOME?'~':disp(t.cwd).split('/').pop())}
 function newTab(){const id=++tid,el=document.createElement('div');el.className='scr';el.innerHTML='<pre class="log"></pre><div class="p1l"></div><div class="row"><span class="p2l"></span><input class="in" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Terminal input"></div>';$('#screens').appendChild(el);
  const tab=document.createElement('div');tab.className='tab';tab.innerHTML='<span class="tt"></span><span class="x" title="Close tab">×</span>';$('#tabs').insertBefore(tab,$('#nt'));
  const t={id,el,tabEl:tab,title:tab.querySelector('.tt'),log:el.querySelector('.log'),p1:el.querySelector('.p1l'),p2:el.querySelector('.p2l'),inp:el.querySelector('.in'),cwd:HOME,prev:HOME,vars:{},status:0,q:[],busy:false,proc:null,pw:null,hd:null,lastNL:true,hi:HIST.length};
- t.out=s=>outText(t,s);t.eout=t.out;t.clear=()=>{t.log.innerHTML=''};tabs.push(t);
+ t.out=s=>outText(t,s);t.eout=t.out;t.clear=()=>{t.log.innerHTML=''};t.ask=(prompt,cb)=>{t.sec={prompt,cb};t.inp.readOnly=false;t.inp.value='';setPrompt(t);t.inp.focus()};tabs.push(t);
  tab.addEventListener('click',e=>{if(e.target.classList.contains('x')){closeTab(t);return}activate(t)});el.addEventListener('click',()=>{if(!getSelection().toString())t.inp.focus()});
  t.inp.addEventListener('keydown',e=>onKey(t,e));
  t.inp.addEventListener('paste',e=>{const tx=(e.clipboardData||window.clipboardData).getData('text');if(/[\r\n]/.test(tx)){e.preventDefault();const ls=tx.replace(/\r/g,'').split('\n');if(ls[ls.length-1]==='')ls.pop();ls[0]=t.inp.value+ls[0];t.inp.value='';t.q.push(...ls);pump(t)}});
@@ -605,16 +852,17 @@ function newTab(){const id=++tid,el=document.createElement('div');el.className='
 function activate(t){act=t;tabs.forEach(x=>{x.el.classList.toggle('on',x===t);x.tabEl.classList.toggle('on',x===t)});$('#ttl').textContent='kali@kali: '+disp(t.cwd);setTimeout(()=>t.inp.focus(),0);if(typeof deskSync==='function')deskSync(t)}
 function closeTab(t){if(tabs.length<2)return;if(t.proc)t.proc.kill();tabs=tabs.filter(x=>x!==t);t.el.remove();t.tabEl.remove();if(act===t)activate(tabs[tabs.length-1])}
 function pump(t){while(!t.busy&&!t.pw&&t.q.length)submit(t,t.q.shift())}
-function finish(t){if(!t.lastNL)outText(t,'\x1b[7m%\x1b[0m\n');t.busy=false;t.proc=null;t.inp.readOnly=false;t.inp.disabled=false;setPrompt(t);if(typeof deskUpdate==='function')deskUpdate(t);persist();if(t===act)t.inp.focus();pump(t)}
+function finish(t){if(!t.lastNL)outText(t,'\x1b[7m%\x1b[0m\n');t.busy=false;t.proc=null;t.inp.readOnly=false;t.inp.disabled=false;setPrompt(t);if(typeof deskUpdate==='function')deskUpdate(t);persist();if(t===act&&!(document.querySelector('#login.on')||document.querySelector('#boot.on')))t.inp.focus();pump(t)}
 function submit(t,line){
- if(t.pw){const p=t.pw;if(line==='kali'){SUDO=true;t.pw=null;setPrompt(t);outText(t,'[sudo] password for kali: \n');p.go()}else{p.tries++;outText(t,'[sudo] password for kali: \n');if(p.tries<3)outText(t,'Sorry, try again.\n');else{outText(t,'sudo: 3 incorrect password attempts\n');t.pw=null;t.status=1;finish(t)}}return}
+ if(t.sec){const sc=t.sec;t.sec=null;t.inp.readOnly=true;outText(t,sc.prompt+'\n');setPrompt(t);sc.cb(line);return}
+ if(t.pw){const p=t.pw;if(line===PW){SUDO=true;t.pw=null;setPrompt(t);outText(t,'[sudo] password for kali: \n');p.go()}else{p.tries++;outText(t,'[sudo] password for kali: \n');if(p.tries<3)outText(t,'Sorry, try again.\n');else{outText(t,'sudo: 3 incorrect password attempts\n');t.pw=null;t.status=1;finish(t)}}return}
  if(t.hd){outText(t,'> '+line+'\n');if(line===t.hd.delim){const h=t.hd;t.hd=null;setPrompt(t);let text=h.lines.join('\n')+(h.lines.length?'\n':'');if(!h.quoted)text=dq(text,t);launch(t,h.line,text)}else t.hd.lines.push(line);return}
  echoLine(t,line);if(line.trim()){HIST.push(line)}t.hi=HIST.length;
  const hd=findHd(line);if(hd){t.hd={line,delim:hd.delim,quoted:hd.quoted,lines:[]};setPrompt(t);return}
  launch(t,line,null)}
 function launch(t,line,here){t.lastLine=line;const need=/(^|[|;&]\s*)sudo(\s|$)/.test(line)&&!SUDO;
  const go=()=>{t.busy=true;t.inp.readOnly=true;runLine(line,t,{here},()=>finish(t))};
- if(need){t.pw={tries:0,go};outText(t,'\x1b[2m(simulator hint: the sudo password is kali)\x1b[0m\n');t.busy=false;setPrompt(t);t.inp.focus()}else go()}
+ if(need){t.pw={tries:0,go};outText(t,'\x1b[2m(simulator hint: sudo asks for your login password'+(PW==='kali'?', default: kali':'')+')\x1b[0m\n');t.busy=false;setPrompt(t);t.inp.focus()}else go()}
 function ctrlC(t){if(t.proc&&t.proc.kill){outText(t,'^C\n');t.proc.kill();return}if(t.pw){outText(t,'\n');t.pw=null;t.q=[];t.status=130;finish(t);return}if(t.hd){t.hd=null;t.q=[];outText(t,'^C\n');setPrompt(t);return}
  echoLine(t,t.inp.value+'^C');t.inp.value='';t.q=[]}
 function complete(t){const v=t.inp.value,pos=t.inp.selectionStart,left=v.slice(0,pos),word=/(\S*)$/.exec(left)[1],before=left.slice(0,left.length-word.length);const first=!/\S/.test(before)||/(^|[|;&]\s*)(sudo\s+)?$/.test(before);let cands=[];
@@ -629,9 +877,9 @@ function onKey(t,e){
  if(e.ctrlKey&&e.key==='u'){e.preventDefault();t.inp.value=t.inp.value.slice(t.inp.selectionStart);return}
  if(e.ctrlKey&&e.key==='a'){e.preventDefault();t.inp.setSelectionRange(0,0);return}
  if(e.ctrlKey&&e.key==='e'){e.preventDefault();t.inp.setSelectionRange(1e4,1e4);return}
- if(t.busy&&!t.pw){e.preventDefault();return}
+ if(t.busy&&!t.pw&&!t.sec){e.preventDefault();return}
  if(e.key==='Enter'){e.preventDefault();const v=t.inp.value;t.inp.value='';submit(t,v);return}
- if(e.key==='Tab'){e.preventDefault();if(!t.pw&&!t.hd)complete(t);return}
+ if(e.key==='Tab'){e.preventDefault();if(!t.pw&&!t.hd&&!t.sec)complete(t);return}
  if(e.key==='ArrowUp'){e.preventDefault();if(t.hi===undefined||t.hi>HIST.length)t.hi=HIST.length;if(t.hi>0){t.hi--;t.inp.value=HIST[t.hi]}return}
  if(e.key==='ArrowDown'){e.preventDefault();if(t.hi<HIST.length-1){t.hi++;t.inp.value=HIST[t.hi]}else{t.hi=HIST.length;t.inp.value=''}return}
  if(e.key==='Enter')return}
@@ -726,10 +974,47 @@ document.querySelectorAll('.w').forEach(w=>{w.addEventListener('mousedown',()=>f
  w.querySelector('.dots').addEventListener('click',e=>{const b=e.target.closest('i');if(!b)return;if(b.classList.contains('z'))w.classList.toggle('max');else{w.classList.add('hid');tbRefresh()}})});
 document.querySelectorAll('.tbw').forEach(b=>b.addEventListener('click',()=>{const w=$('#'+b.dataset.w);if(w.classList.contains('hid'))showWin(b.dataset.w);else{w.classList.add('hid');tbRefresh()}}));
 $('#appb').addEventListener('click',e=>{e.stopPropagation();$('#appm').classList.toggle('on')});document.addEventListener('click',()=>$('#appm').classList.remove('on'));
-$('#appm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='term')showWin('win');else if(a==='fm')showWin('fm');else if(a==='ws')notify('md','Wireshark','In the terminal type: wireshark captures/web.pcap &');else if(a==='rst')$('#rst').click()});
+$('#appm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='term')showWin('win');else if(a==='fm')showWin('fm');else if(a==='ws')notify('md','Wireshark','In the terminal type: wireshark captures/web.pcap &');else if(a==='rst')$('#rst').click();else if(a==='logout')logout();else if(a==='reboot')powerAction('reboot');else if(a==='off')powerAction('poweroff')});
 $('#anim').checked=animOn;$('#anim').addEventListener('change',e=>{animOn=e.target.checked;try{localStorage.setItem('bikali-anim',animOn?'1':'0')}catch(x){}});
 const tick=()=>{const d=new Date();$('#clk').textContent=DAY[d.getDay()]+' '+p2(d.getDate())+' '+MON[d.getMonth()]+'  '+p2(d.getHours())+':'+p2(d.getMinutes())};tick();setInterval(tick,15000);
 renderDesk(null);renderFM(null);tbRefresh();
+</script>
+<script>
+/* Kali login, session reset, reboot and power off */
+let lgFails=0,bootT=[];
+const BONUS=['passwd','sudo reboot','sudo shutdown','find','man','tree','stat','file','du','df','free','ps','awk','cut','tr','diff','printf','chown','which','grep -r','uptime','cal','seq','tee','env','ifconfig','less','whereis','groups','who','lsb_release'];
+function renderBonus(){const b=$('#bchips');if(!b)return;b.innerHTML=BONUS.map(c=>'<span class="'+(used.has(c)?'on':'')+'">'+esc(c)+'</span>').join('');$('#bcnt').textContent=BONUS.filter(c=>used.has(c)).length+'/'+BONUS.length}
+function lgClock(){const d=new Date();$('#lgclk').textContent=DAY[d.getDay()]+' '+p2(d.getDate())+' '+MON[d.getMonth()]+'  '+p2(d.getHours())+':'+p2(d.getMinutes())}
+function showLogin(msg){SUDO=false;$('#login').classList.remove('out');$('#login').classList.add('on');$('#lgu').value='';$('#lgp').value='';$('#lgm').textContent=msg||'';lgClock();setTimeout(()=>$('#lgu').focus(),50)}
+function printBanner(t){let last=null;try{last=localStorage.getItem('bikali-last')}catch(e){}
+ outText(t,'\x1b[1;36mBlack Ice · Kali Terminal Simulator\x1b[0m  by xen0byt3\n\x1b[2mA safe practice sandbox: files stay in your browser and network results are simulated samples.\x1b[0m\n'+(last?'Last login: '+last+' on tty7\n':'')+'Type \x1b[1;32mhelp\x1b[0m to see the commands. sudo uses your login password'+(PW==='kali'?' (default \x1b[1;33mkali\x1b[0m)':'')+'.\n\n');
+ try{localStorage.setItem('bikali-last',dateStr())}catch(e){}}
+function resetSession(){CAPS.length=0;SUDO=false;SESSION=Date.now();
+ while(tabs.length>1)closeTab(tabs[tabs.length-1]);const t=tabs[0];
+ if(t.proc&&t.proc.kill){try{t.proc.kill()}catch(e){}}
+ t.cwd=HOME;t.prev=HOME;t.vars={};t.status=0;t.q=[];t.busy=false;t.proc=null;t.pw=null;t.sec=null;t.hd=null;t.inp.readOnly=false;t.inp.value='';t.clear();t.lastNL=true;
+ activate(t);printBanner(t);setPrompt(t);if(typeof deskSync==='function')deskSync(t);t.inp.focus()}
+function loginOK(){lgFails=0;$('#login').classList.add('out');setTimeout(()=>{$('#login').classList.remove('on','out');resetSession();if(typeof notify==='function')notify('','Welcome, kali','Logged in on tty7 (simulated session)')},600)}
+function doLogin(){const u=$('#lgu').value.trim(),p=$('#lgp').value;if(u==='kali'&&p===PW){loginOK();return}
+ lgFails++;$('#lgp').value='';$('#lgm').textContent='Authentication failure'+(lgFails>=3?'. Hint: the default login is kali / kali.':'');const c=$('.lgc');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('#lgp').focus()}
+function logout(){for(const t of tabs){if(t.proc&&t.proc.kill){try{t.proc.kill()}catch(e){}}}showLogin('You have been logged out.')}
+/* boot and shutdown animation */
+const OKL=s=>'<span class="ok">[  OK  ]</span> '+s;
+function logLines(lines,gap,done){let i=0;const pre=$('#bootlog');const step=()=>{if(i>=lines.length){if(done)done();return}pre.insertAdjacentHTML('beforeend',lines[i++]+'\n');pre.scrollTop=pre.scrollHeight;bootT.push(setTimeout(step,gap))};step()}
+function bootUp(){const up=['','GNU GRUB  version 2.12','','*Kali GNU/Linux','','Loading Linux 6.12.13-amd64 ...','Loading initial ramdisk ...',OKL('Finished Load Kernel Modules.'),OKL('Started Journal Service.'),OKL('Mounted /boot/efi.'),OKL('Started Network Manager.'),OKL('Started LightDM Display Manager.'),OKL('Reached target Graphical Interface.'),'','Kali GNU/Linux Rolling kali tty1',''];
+ logLines(up,FAST?30:170,()=>{bootT.push(setTimeout(()=>{$('#boot').classList.remove('on');BOOT=Date.now();showLogin('System started. Please log in.')},FAST?100:600))})}
+function powerAction(kind){bootT.forEach(clearTimeout);bootT=[];if(SCHED){clearTimeout(SCHED.t);SCHED=null}
+ for(const t of tabs){if(t.proc&&t.proc.kill){try{t.proc.kill()}catch(e){}}}SUDO=false;CAPS.length=0;persist();
+ $('#login').classList.remove('on');$('#boot').classList.add('on');$('#bootlog').innerHTML='';$('#bpow').style.display='none';
+ const down=[OKL('Stopped target Graphical Interface.'),OKL('Stopped LightDM Display Manager.'),OKL('Stopped Session c1 of User kali.'),OKL('Stopped target Multi-User System.'),OKL('Stopped Network Manager.'),OKL('Unmounted /run/user/1000.'),OKL('Reached target Unmount All Filesystems.'),OKL('Reached target System Shutdown.'),'reboot: '+(kind==='reboot'?'Restarting system':'Power down')];
+ logLines(down,FAST?40:230,()=>{if(kind==='reboot')bootUp();else{$('#bootlog').insertAdjacentHTML('beforeend','\n<span class="dim">The simulated machine is powered off.</span>\n');$('#bpow').style.display=''}})}
+$('#bpow').addEventListener('click',()=>{$('#bpow').style.display='none';$('#bootlog').innerHTML='';bootUp()});
+$('#lgb').addEventListener('click',doLogin);
+$('#lgp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});$('#lgu').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgp').focus()});
+$('#lgr').addEventListener('click',()=>{if(confirm('Reset the login password to the default (kali)? Your files are not touched.')){PW='kali';try{localStorage.setItem('bikali-pw','kali')}catch(e){}updShadow('kali');$('#lgm').textContent='Password reset. Log in with kali / kali.'}});
+$('#lgrb').addEventListener('click',()=>powerAction('reboot'));$('#lgsd').addEventListener('click',()=>powerAction('poweroff'));
+$('#lgo').addEventListener('click',logout);
+setInterval(lgClock,15000);lgClock();renderBonus();setTimeout(()=>$('#lgu').focus(),100);
 </script>
 </body>
 </html>
