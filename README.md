@@ -41,7 +41,7 @@ Take **one screenshot per phase** of the whole terminal window (Practice Termina
 
 > Take each screenshot **as you finish the phase**. Phase 11 shreds `web.pcap` and `flag.b64`, so they cannot be recovered later.
 
-## 7. `SUBMISSION` template
+## 4. `SUBMISSION` template
 
 ```markdown
 # Submission: Operation Compass
